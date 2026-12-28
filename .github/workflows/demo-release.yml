@@ -1,0 +1,75 @@
+name: Demo Release (ghgiii)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build demo APK and publish release
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+
+    steps:
+      - name: Checkout the repo
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+
+      - name: Set up Android SDK (platform 37)
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" > /dev/null 2>&1 || true
+          mkdir -p "$ANDROID_HOME/platforms/android-37"
+          curl -sSL https://dl.google.com/android/repository/platform-37.0_r02.zip -o /tmp/platform37.zip
+          unzip -q -o /tmp/platform37.zip -d "$ANDROID_HOME/platforms/android-37"
+          if [ -d "$ANDROID_HOME/platforms/android-37/android-37.0" ]; then
+            mv "$ANDROID_HOME/platforms/android-37/android-37.0/"* "$ANDROID_HOME/platforms/android-37/"
+            rmdir "$ANDROID_HOME/platforms/android-37/android-37.0"
+          fi
+
+      - name: Build debug APK
+        run: ./gradlew :app-thunderbird:assembleDebug
+
+      - name: Collect artifacts
+        run: |
+          mkdir -p artifacts
+          cp app-thunderbird/build/outputs/apk/full/debug/*.apk artifacts/thunderbird-demo.apk
+          if [ -f demo/Emails.zip ]; then
+            cp demo/Emails.zip artifacts/Emails.zip
+          fi
+          ls -la artifacts/
+
+      - name: Create or update release ghgiii
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ghgiii
+          name: ghgiii
+          body: |
+            Thunderbird for Android — demo build with the conference demo feature.
+
+            - No-sign-up demo account ("Account" button on the start screen)
+            - Settings → Display → Import / Export / Clear demo email data (ZIP with JSON threads and images)
+            - Demo emails can be moved, categorised and "sent" locally; no real email ever leaves the device
+            - Works on Android 11 through Android 17 (minSdk 24, targetSdk 36)
+
+            The demo account uses the built-in local demo backend, so everything works fully offline.
+          files: |
+            artifacts/thunderbird-demo.apk
+            artifacts/Emails.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

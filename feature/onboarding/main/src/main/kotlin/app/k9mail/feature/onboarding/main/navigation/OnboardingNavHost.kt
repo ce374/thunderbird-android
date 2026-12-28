@@ -66,6 +66,7 @@ fun OnboardingNavHost(
             WelcomeScreen(
                 onStartClick = { onFinish(OnboardingRoute.ThundermailAddAccount) },
                 onImportClick = { navController.navigateToSettingsImport() },
+                onDemoAccountClick = { onFinish(OnboardingRoute.DemoAccount) },
                 appNameProvider = koinInject(),
             )
         }

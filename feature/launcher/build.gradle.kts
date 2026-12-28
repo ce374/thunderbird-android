@@ -15,6 +15,7 @@ dependencies {
     implementation(projects.feature.onboarding.main)
     implementation(projects.feature.thundermail.api)
     implementation(projects.feature.settings.import)
+    implementation(projects.feature.demo)
 
     implementation(projects.feature.account.api)
     implementation(projects.feature.account.edit)

@@ -10,6 +10,7 @@ import net.thunderbird.core.common.provider.AppNameProvider
 fun WelcomeScreen(
     onStartClick: () -> Unit,
     onImportClick: () -> Unit,
+    onDemoAccountClick: () -> Unit,
     appNameProvider: AppNameProvider,
     modifier: Modifier = Modifier,
 ) {
@@ -19,6 +20,7 @@ fun WelcomeScreen(
         WelcomeContent(
             onStartClick = onStartClick,
             onImportClick = onImportClick,
+            onDemoAccountClick = onDemoAccountClick,
             appName = appNameProvider.appName,
             modifier = Modifier.padding(innerPadding),
         )

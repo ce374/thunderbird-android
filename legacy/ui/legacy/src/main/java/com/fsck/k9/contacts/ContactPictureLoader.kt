@@ -22,6 +22,11 @@ class ContactPictureLoader(
     }
 
     fun setContactPicture(imageView: ImageView, address: Address) {
+        val demoAvatarUri = com.fsck.k9.demo.DemoAvatarResolver.lookupAvatarUri(context, address.address)
+        if (demoAvatarUri != null) {
+            setContactPicture(imageView, demoAvatarUri)
+            return
+        }
         Glide.with(imageView.context)
             .load(createContactImage(address, contactLetterOnly = false))
             .diskCacheStrategy(DiskCacheStrategy.NONE)

@@ -8,6 +8,7 @@ import app.k9mail.feature.account.setup.navigation.AccountSetupRoute
 import app.k9mail.feature.onboarding.main.navigation.OnboardingRoute
 import net.thunderbird.core.featureflag.navigation.RemoteFeatureFlagRoute
 import net.thunderbird.feature.account.AccountId
+import net.thunderbird.feature.demo.navigation.DemoRoute
 import net.thunderbird.feature.account.settings.api.AccountSettingsRoute
 import net.thunderbird.feature.debug.settings.navigation.SecretDebugSettingsRoute
 import net.thunderbird.feature.funding.api.FundingRoute
@@ -88,4 +89,6 @@ sealed class FeatureLauncherTarget(
     )
 
     data object RemoteFeatureFlag : FeatureLauncherTarget(deepLinkUri = RemoteFeatureFlagRoute.route().toUri())
+
+    data object Display : FeatureLauncherTarget(deepLinkUri = DemoRoute.Display.route().toUri())
 }

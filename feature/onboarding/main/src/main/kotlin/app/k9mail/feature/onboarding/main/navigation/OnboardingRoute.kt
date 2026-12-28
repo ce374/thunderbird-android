@@ -36,6 +36,12 @@ interface OnboardingRoute : Route {
         override fun route(): String = "${ThundermailScanQrCode.basePath}/thundermail-add-account"
     }
 
+    data object DemoAccount : OnboardingRoute {
+        override val basePath: String = ONBOARDING_BASE_PATH
+
+        override fun route(): String = "$basePath/demo-account"
+    }
+
     companion object {
         const val ONBOARDING_BASE_PATH = "app://onboarding"
     }

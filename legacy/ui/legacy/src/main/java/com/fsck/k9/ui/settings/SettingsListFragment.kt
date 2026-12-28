@@ -126,6 +126,15 @@ class SettingsListFragment : Fragment(), ItemTouchCallback {
             }
 
             addSection(title = getString(R.string.settings_list_miscellaneous_category)) {
+                addIntent(
+                    text = getString(R.string.display_title),
+                    icon = Icons.Outlined.Info,
+                    intent = FeatureLauncherActivity.getIntent(
+                        context = requireActivity(),
+                        target = FeatureLauncherTarget.Display,
+                    ),
+                )
+
                 addAction(
                     text = getString(R.string.about_action),
                     navigationAction = R.id.action_settingsListScreen_to_aboutScreen,

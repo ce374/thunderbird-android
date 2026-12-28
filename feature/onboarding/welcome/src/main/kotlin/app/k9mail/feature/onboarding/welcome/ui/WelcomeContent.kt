@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import app.k9mail.feature.onboarding.welcome.R
 import net.thunderbird.components.ui.bolt.atom.Surface
 import net.thunderbird.components.ui.bolt.atom.button.ButtonFilled
+import net.thunderbird.components.ui.bolt.atom.button.ButtonOutlined
 import net.thunderbird.components.ui.bolt.atom.button.ButtonText
 import net.thunderbird.components.ui.bolt.atom.text.TextBodyLarge
 import net.thunderbird.components.ui.bolt.atom.text.TextBodySmall
@@ -43,6 +44,7 @@ private const val LOGO_SIZE_SMALL_DP = 80
 internal fun WelcomeContent(
     onStartClick: () -> Unit,
     onImportClick: () -> Unit,
+    onDemoAccountClick: () -> Unit,
     appName: String,
     modifier: Modifier = Modifier,
 ) {
@@ -61,6 +63,7 @@ internal fun WelcomeContent(
                     WelcomeFooterSection(
                         onStartClick = onStartClick,
                         onImportClick = onImportClick,
+                        onDemoAccountClick = onDemoAccountClick,
                     )
                 },
                 content = {
@@ -192,6 +195,7 @@ private fun WelcomeMessage(
 private fun WelcomeFooterSection(
     onStartClick: () -> Unit,
     onImportClick: () -> Unit,
+    onDemoAccountClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Box(
@@ -202,6 +206,7 @@ private fun WelcomeFooterSection(
         WelcomeFooter(
             onStartClick = onStartClick,
             onImportClick = onImportClick,
+            onDemoAccountClick = onDemoAccountClick,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = BoltTheme.spacings.quadruple),
@@ -213,6 +218,7 @@ private fun WelcomeFooterSection(
 private fun WelcomeFooter(
     onStartClick: () -> Unit,
     onImportClick: () -> Unit,
+    onDemoAccountClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -228,6 +234,10 @@ private fun WelcomeFooter(
         ButtonText(
             text = stringResource(id = R.string.onboarding_welcome_import_button),
             onClick = onImportClick,
+        )
+        ButtonOutlined(
+            text = stringResource(id = R.string.onboarding_welcome_demo_account_button),
+            onClick = onDemoAccountClick,
         )
 
         TextBodySmall(

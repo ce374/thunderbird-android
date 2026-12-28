@@ -19,6 +19,8 @@ import net.thunderbird.core.featureflag.navigation.RemoteFeatureFlagNavigation
 import net.thunderbird.feature.account.settings.api.AccountSettingsNavigation
 import net.thunderbird.feature.account.settings.api.AccountSettingsRoute
 import net.thunderbird.feature.debug.settings.navigation.SecretDebugSettingsNavigation
+import net.thunderbird.feature.demo.navigation.DemoNavigation
+import net.thunderbird.feature.demo.navigation.DemoRoute
 import net.thunderbird.feature.debug.settings.navigation.SecretDebugSettingsRoute
 import net.thunderbird.feature.funding.api.FundingNavigation
 import net.thunderbird.feature.navigation.changelog.api.ChangelogNavigation
@@ -44,6 +46,7 @@ fun FeatureLauncherNavHost(
     thundermailNavigation: ThundermailNavigation = koinInject(),
     changelogNavigation: ChangelogNavigation = koinInject(),
     remoteFeatureFlagNavigation: RemoteFeatureFlagNavigation = koinInject(),
+    demoNavigation: DemoNavigation = koinInject(),
 ) {
     val activity = LocalActivity.current as ComponentActivity
 
@@ -75,6 +78,24 @@ fun FeatureLauncherNavHost(
 
                     is OnboardingRoute.ThundermailAddAccount ->
                         navController.navigate(ThundermailRoute.AddAccount)
+
+                    is OnboardingRoute.DemoAccount ->
+                        navController.navigate(DemoRoute.Account())
+                }
+            },
+        )
+
+        demoNavigation.registerRoutes(
+            navGraphBuilder = this,
+            onBack = onBack,
+            onFinish = { route: DemoRoute ->
+                when (route) {
+                    is DemoRoute.Account -> {
+                        messageListLauncher.launch(route.accountId)
+                        activity.finish()
+                    }
+
+                    is DemoRoute.Display -> onBack()
                 }
             },
         )

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_demo_account_title">Account</string>
+    <string name="feature_demo_account_subtitle">Create a demo account — no sign up, all local</string>
+    <string name="feature_demo_account_email_label">Email</string>
+    <string name="feature_demo_account_name_label">Name</string>
+    <string name="feature_demo_account_age_label">Age</string>
+    <string name="feature_demo_account_birthday_label">Birthday (YYYY-MM-DD)</string>
+    <string name="feature_demo_account_profile_picture">Profile picture</string>
+    <string name="feature_demo_account_pick_picture">Choose photo</string>
+    <string name="feature_demo_account_create_button">Create account</string>
+    <string name="feature_demo_account_creating">Creating account…</string>
+    <string name="feature_demo_account_error">Could not create the account: %1$s</string>
+    <string name="feature_demo_account_hint">Everything stays on this device. Real email can\'t be sent from a demo account.</string>
+
+    <string name="feature_demo_display_title">Display</string>
+    <string name="feature_demo_display_subtitle">Demo email data</string>
+    <string name="feature_demo_display_import">Import</string>
+    <string name="feature_demo_display_export">Export</string>
+    <string name="feature_demo_display_clear">Clear</string>
+    <string name="feature_demo_display_add_random">Add random demo emails</string>
+    <string name="feature_demo_display_no_account">No demo account found. Create one first with the "Account" button on the start screen.</string>
+    <string name="feature_demo_display_account_info">Demo account: %1$s</string>
+    <string name="feature_demo_display_import_confirm_title">Import demo emails?</string>
+    <string name="feature_demo_display_import_confirm_text">Imported emails and threads will be added to the demo account. Existing emails are kept.</string>
+    <string name="feature_demo_display_export_confirm_title">Export demo emails?</string>
+    <string name="feature_demo_display_export_confirm_text">A ZIP with the demo emails (JSON threads and images) will be saved.</string>
+    <string name="feature_demo_display_clear_confirm_title">Clear all demo data?</string>
+    <string name="feature_demo_display_clear_confirm_text">All demo accounts and their emails will be removed. Real accounts are not affected.</string>
+    <string name="feature_demo_display_random_confirm_title">Add random demo emails?</string>
+    <string name="feature_demo_display_random_confirm_text">New random demo emails will be added to the demo account.</string>
+    <string name="feature_demo_display_working">Working…</string>
+    <string name="feature_demo_display_import_result">Imported %1$d emails from %2$d packs.</string>
+    <string name="feature_demo_display_export_result">Exported %1$d packs.</string>
+    <string name="feature_demo_display_clear_result">Cleared %1$d demo account(s).</string>
+    <string name="feature_demo_display_random_result">Added %1$d random demo emails.</string>
+    <string name="feature_demo_display_error">Error: %1$s</string>
+</resources>

@@ -100,6 +100,10 @@ include(
 )
 
 include(
+    ":feature:demo",
+)
+
+include(
     ":feature:account:api",
     ":feature:account:internal",
     ":feature:account:avatar:api",

@@ -12,6 +12,7 @@ internal fun WelcomeContentThunderbirdPreview() {
         WelcomeContent(
             onStartClick = {},
             onImportClick = {},
+            onDemoAccountClick = {},
             appName = "Thunderbird Beta",
         )
     }
@@ -24,6 +25,7 @@ internal fun WelcomeContentK9MailPreview() {
         WelcomeContent(
             onStartClick = {},
             onImportClick = {},
+            onDemoAccountClick = {},
             appName = "K-9 Mail",
         )
     }

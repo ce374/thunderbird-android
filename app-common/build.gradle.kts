@@ -63,6 +63,8 @@ dependencies {
     implementation(projects.feature.thundermail.api)
     implementation(projects.feature.thundermail.internal)
 
+    implementation(projects.feature.demo)
+
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.work.runtime)
     implementation(libs.androidx.lifecycle.process)
