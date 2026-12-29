@@ -193,7 +193,7 @@ class DisplayViewModel(
         val error: String? = null,
     )
 
-    private val _state = MutableStateFlow(UiState(demoAccountEmail = demoManager.findDemoAccount()?.email))
+    private val _state = MutableStateFlow(UiState(demoAccountEmail = demoManager.findTargetAccount()?.email))
     val state: StateFlow<UiState> = _state.asStateFlow()
 
     fun import(uri: Uri, contentResolver: android.content.ContentResolver) {
@@ -211,7 +211,7 @@ class DisplayViewModel(
                                     working = false,
                                     message = "Imported ${importResult.messageCount} emails " +
                                         "from ${importResult.packCount} packs.",
-                                    demoAccountEmail = demoManager.findDemoAccount()?.email,
+                                    demoAccountEmail = demoManager.findTargetAccount()?.email,
                                 )
                             }
                         },

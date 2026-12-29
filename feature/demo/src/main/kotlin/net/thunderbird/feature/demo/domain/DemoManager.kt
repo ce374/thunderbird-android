@@ -36,11 +36,20 @@ class DemoManager(
         return accountManager.findAll().firstOrNull { it.incomingServerSettings.type == DemoAccountCreator.DEMO_PROTOCOL }
     }
 
+    /**
+     * The account that receives demo emails: the demo account if one exists,
+     * otherwise the first (real) account — so demo data can also be shown on a
+     * real account (only stored locally; nothing is ever sent).
+     */
+    fun findTargetAccount(): LegacyAccount? {
+        return findDemoAccount() ?: accountManager.findAll().firstOrNull()
+    }
+
     fun getProfile(accountId: AccountId): DemoAccountProfile? = store.getProfile(accountId.toString())
 
     suspend fun importFromZip(stream: InputStream): Result<DemoImportResult> = runCatching {
-        val demoAccount = findDemoAccount()
-            ?: error("No demo account found. Create one with the 'Account' button first.")
+        val targetAccount = findTargetAccount()
+            ?: error("No account found. Add an account first.")
 
         val parsed = parser.parse(stream)
         var messageCount = 0
@@ -71,7 +80,7 @@ class DemoManager(
                 }
             }
 
-            messageCount += inserter.insertPack(demoAccount.id, pack, parsed.images)
+            messageCount += inserter.insertPack(targetAccount.id, pack, parsed.images)
         }
 
         DemoImportResult(packCount = packCount, messageCount = messageCount)
@@ -114,14 +123,14 @@ class DemoManager(
     }
 
     suspend fun addRandomEmails(count: Int): Result<Int> = runCatching {
-        val demoAccount = findDemoAccount()
-            ?: error("No demo account found. Create one with the 'Account' button first.")
-        val recipient = DemoPerson(email = demoAccount.email, name = demoAccount.name)
+        val targetAccount = findTargetAccount()
+            ?: error("No account found. Add an account first.")
+        val recipient = DemoPerson(email = targetAccount.email, name = targetAccount.name)
         val packs = generator.generate(count, recipient)
         var inserted = 0
         packs.forEach { pack ->
             store.savePackJson(pack.name, pack.toJson().toString())
-            inserted += inserter.insertPack(demoAccount.id, pack, emptyMap())
+            inserted += inserter.insertPack(targetAccount.id, pack, emptyMap())
         }
         inserted
     }

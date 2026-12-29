@@ -19,8 +19,8 @@
     <string name="feature_demo_display_export">Export</string>
     <string name="feature_demo_display_clear">Clear</string>
     <string name="feature_demo_display_add_random">Add random demo emails</string>
-    <string name="feature_demo_display_no_account">No demo account found. Create one first with the "Account" button on the start screen.</string>
-    <string name="feature_demo_display_account_info">Demo account: %1$s</string>
+    <string name="feature_demo_display_no_account">No account found. Add an account first.</string>
+    <string name="feature_demo_display_account_info">Demo emails will be added to: %1$s</string>
     <string name="feature_demo_display_import_confirm_title">Import demo emails?</string>
     <string name="feature_demo_display_import_confirm_text">Imported emails and threads will be added to the demo account. Existing emails are kept.</string>
     <string name="feature_demo_display_export_confirm_title">Export demo emails?</string>
