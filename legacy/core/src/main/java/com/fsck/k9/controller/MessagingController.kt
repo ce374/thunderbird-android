@@ -1199,9 +1199,15 @@ class MessagingController internal constructor(
                 try {
                     localFolder.open()
                     if (!localFolder.isLocalOnly) {
-                        // Send flag change to server
-                        queueSetFlag(accountId, folderId, newState, flag, uids)
-                        processPendingCommands(accountId)
+                        // Send flag change to the server, but only for messages that actually
+                        // exist on the server. Locally created messages (uid prefix "K9LOCAL:")
+                        // are skipped — they behave like a normal email but stay local-only.
+                        val localUidPrefix = localMessageUidPrefixProvider.get()
+                        val serverUids = uids.filter { uid -> !uid.startsWith(localUidPrefix) }
+                        if (serverUids.isNotEmpty()) {
+                            queueSetFlag(accountId, folderId, newState, flag, serverUids)
+                            processPendingCommands(accountId)
+                        }
                     }
                 } catch (e: MessagingException) {
                     logger.error(TAG, e) { "Couldn't open folder. Account: $accountId, folder ID: $folderId" }
@@ -1952,10 +1958,9 @@ class MessagingController internal constructor(
             var unreadCountAffected = false
             val uids = LinkedList<String>()
             for (message in inMessages) {
-                val uid = message.uid
-                if (!uid.startsWith(localMessageUidPrefixProvider.get())) {
-                    uids.add(uid)
-                }
+                // Locally created messages ("K9LOCAL:" uid prefix) are moved locally too —
+                // they behave like normal emails but are never synchronized with the server.
+                uids.add(message.uid)
 
                 if (operation == MoveOrCopyFlavor.MOVE_AND_MARK_AS_READ) {
                     if (!message.isSet(Flag.SEEN)) {
@@ -2029,6 +2034,7 @@ class MessagingController internal constructor(
         val destinationMapping: Map<MessageId, String> =
             messageStore.getMessageServerIds(resultIdMapping.values)
 
+        val localUidPrefix = localMessageUidPrefixProvider.get()
         val uidMap = HashMap<String?, String?>()
         for ((sourceMessageId, destinationMessageId) in resultIdMapping) {
             val sourceUid = messageIdToUidMapping[sourceMessageId]
@@ -2036,7 +2042,12 @@ class MessagingController internal constructor(
             uidMap[sourceUid] = destinationUid
         }
 
-        queueMoveOrCopy(accountId, srcFolderId, destFolderId, operation, uidMap)
+        // Only queue the server command for messages that exist on the server; locally
+        // created messages are moved locally only.
+        val serverUidMap = uidMap.filterKeys { sourceUid -> sourceUid != null && !sourceUid.startsWith(localUidPrefix) }
+        if (serverUidMap.isNotEmpty()) {
+            queueMoveOrCopy(accountId, srcFolderId, destFolderId, operation, serverUidMap)
+        }
     }
 
     fun moveToDraftsFolder(accountId: AccountId, folderId: FolderId, messages: List<MessageReference>) {

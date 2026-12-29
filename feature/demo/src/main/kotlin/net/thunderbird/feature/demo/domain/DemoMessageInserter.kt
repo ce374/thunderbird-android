@@ -120,7 +120,8 @@ class DemoMessageInserter(
             message.setHeader("CC", AddressHeaderBuilder.createHeaderValue(demoMessage.cc.toAddressArray()))
         }
         message.setSubject(demoMessage.subject)
-        message.setSentDate(Date(demoMessage.sentDateMs ?: System.currentTimeMillis()), false)
+        val sentDateMs = demoMessage.sentDateMs?.takeIf { it > 0 } ?: System.currentTimeMillis()
+        message.setSentDate(Date(sentDateMs), false)
 
         val messageId = "<demo-${UUID.randomUUID()}@demo.invalid>"
         message.setMessageId(messageId)

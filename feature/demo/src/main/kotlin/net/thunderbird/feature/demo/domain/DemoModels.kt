@@ -112,7 +112,7 @@ data class DemoEmailPack(
                             from = from,
                             to = to,
                             cc = messageJson.optJSONArray(CC_KEY).toPersonList(),
-                            sentDateMs = if (messageJson.has(DATE_KEY)) messageJson.optLong(DATE_KEY) else null,
+                            sentDateMs = parseDate(messageJson),
                             folder = messageJson.optString(FOLDER_KEY, DemoEmailMessage.DEFAULT_FOLDER)
                                 .ifBlank { DemoEmailMessage.DEFAULT_FOLDER },
                             unread = messageJson.optBoolean(UNREAD_KEY, true),
@@ -146,6 +146,40 @@ data class DemoEmailPack(
                     add(DemoPerson(email = email, name = person.optString(NAME_KEY).takeIf { it.isNotBlank() }))
                 }
             }
+        }
+
+        /**
+         * Accepts the date as epoch milliseconds (number) or ISO-8601 string
+         * (e.g. "2026-12-20T09:30:00Z" or "2026-12-20"). Returns null when absent
+         * or unparseable so the message falls back to the current time.
+         */
+        private fun parseDate(messageJson: JSONObject): Long? {
+            val value = messageJson.opt(DATE_KEY) ?: return null
+            return when (value) {
+                is Long -> value.takeIf { it > 0 }
+                is Int -> value.toLong().takeIf { it > 0 }
+                is String -> parseIsoDate(value) ?: value.toLongOrNull()?.takeIf { it > 0 }
+                else -> null
+            }
+        }
+
+        private fun parseIsoDate(value: String): Long? {
+            val formats = listOf(
+                "yyyy-MM-dd'T'HH:mm:ss'Z'",
+                "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'",
+                "yyyy-MM-dd'T'HH:mm:ss",
+                "yyyy-MM-dd",
+            )
+            for (format in formats) {
+                try {
+                    val sdf = java.text.SimpleDateFormat(format, java.util.Locale.ROOT)
+                    sdf.timeZone = java.util.TimeZone.getTimeZone("UTC")
+                    return sdf.parse(value)?.time
+                } catch (_: Exception) {
+                    // Try the next format
+                }
+            }
+            return null
         }
 
         private const val DEFAULT_RECIPIENT = "demo@demo.com"
