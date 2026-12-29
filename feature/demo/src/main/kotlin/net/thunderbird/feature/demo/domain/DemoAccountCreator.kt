@@ -3,7 +3,6 @@ package net.thunderbird.feature.demo.domain
 import android.content.Context
 import com.fsck.k9.Core
 import com.fsck.k9.backend.BackendManager
-import com.fsck.k9.controller.MessagingController
 import com.fsck.k9.mail.AuthType
 import com.fsck.k9.mail.ConnectionSecurity
 import com.fsck.k9.mail.ServerSettings
@@ -41,13 +40,10 @@ class DemoAccountCreator(
     private val accountManager: LegacyAccountManager,
     private val accountDefaultsProvider: AccountDefaultsProvider,
     private val localFoldersCreator: SpecialLocalFoldersCreator,
-    private val messagingController: MessagingController,
     private val backendManager: BackendManager,
     private val unifiedInboxConfigurator: UnifiedInboxConfigurator,
     private val avatarMonogramCreator: AvatarMonogramCreator,
     private val demoStore: DemoStore,
-    private val messageInserter: DemoMessageInserter,
-    private val generator: DemoEmailGenerator,
     private val context: Context,
     private val logger: Logger,
 ) {
@@ -117,21 +113,14 @@ class DemoAccountCreator(
         unifiedInboxConfigurator.configureUnifiedInbox()
         Core.setServicesEnabled(context)
 
-        // The demo backend works locally: this creates the demo folders and
-        // seeds them with the bundled demo messages, without any network access.
+        // The demo backend works locally: this creates the (empty) demo folder
+        // structure — Inbox, Drafts, Sent, Spam, Trash, Archive — without any
+        // network access and without seeding any messages.
         try {
             backendManager.getBackend(accountId).refreshFolderList()
         } catch (e: Exception) {
             logger.error(tag = TAG, throwable = e) { "Demo folder refresh failed" }
         }
-
-        try {
-            messagingController.checkMail(accountId, false, true, false, null)
-        } catch (e: Exception) {
-            logger.error(tag = TAG, throwable = e) { "Initial demo sync failed" }
-        }
-
-        seedRandomEmails(accountId, input.email)
 
         demoStore.saveProfile(
             DemoAccountProfile(
@@ -146,18 +135,6 @@ class DemoAccountCreator(
         )
 
         return accountId
-    }
-
-    fun seedRandomEmails(accountId: AccountId, email: String) {
-        try {
-            val recipient = DemoPerson(email = email, name = null)
-            val packs = kotlinx.coroutines.runBlocking { generator.generate(SEEDED_EMAIL_COUNT, recipient) }
-            packs.forEach { pack ->
-                messageInserter.insertPack(accountId, pack, emptyMap())
-            }
-        } catch (e: Exception) {
-            logger.error(tag = TAG, throwable = e) { "Seeding random demo emails failed" }
-        }
     }
 
     private fun LegacyAccount.setIncomingServerSettings(serverSettings: ServerSettings): LegacyAccount {

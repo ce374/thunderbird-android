@@ -46,7 +46,7 @@ fun FeatureLauncherNavHost(
     thundermailNavigation: ThundermailNavigation = koinInject(),
     changelogNavigation: ChangelogNavigation = koinInject(),
     remoteFeatureFlagNavigation: RemoteFeatureFlagNavigation = koinInject(),
-    demoNavigation: DemoNavigation? = runCatching { koinInject<DemoNavigation>() }.getOrNull(),
+    demoNavigation: DemoNavigation = koinInject(),
 ) {
     val activity = LocalActivity.current as ComponentActivity
 
@@ -85,23 +85,21 @@ fun FeatureLauncherNavHost(
             },
         )
 
-        demoNavigation?.let { navigation ->
-            runCatching {
-                navigation.registerRoutes(
-                    navGraphBuilder = this,
-                    onBack = onBack,
-                    onFinish = { route: DemoRoute ->
-                        when (route) {
-                            is DemoRoute.Account -> {
-                                messageListLauncher.launch(route.accountId)
-                                activity.finish()
-                            }
-
-                            is DemoRoute.Display -> onBack()
+        runCatching {
+            demoNavigation.registerRoutes(
+                navGraphBuilder = this,
+                onBack = onBack,
+                onFinish = { route: DemoRoute ->
+                    when (route) {
+                        is DemoRoute.Account -> {
+                            messageListLauncher.launch(route.accountId)
+                            activity.finish()
                         }
-                    },
-                )
-            }
+
+                        is DemoRoute.Display -> onBack()
+                    }
+                },
+            )
         }
 
         registerThundermailNavigation(

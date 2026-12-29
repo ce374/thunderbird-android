@@ -34,13 +34,10 @@ val featureDemoDiModule = module {
             accountManager = get(),
             accountDefaultsProvider = get(),
             localFoldersCreator = get(),
-            messagingController = get(),
             backendManager = get(),
             unifiedInboxConfigurator = get(),
             avatarMonogramCreator = get(),
             demoStore = get(),
-            messageInserter = get(),
-            generator = get(),
             context = androidContext(),
             logger = get(),
         )

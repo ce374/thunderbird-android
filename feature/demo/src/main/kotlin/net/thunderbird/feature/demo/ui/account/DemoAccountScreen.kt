@@ -95,7 +95,6 @@ fun DemoAccountScreen(
                 text = stringResource(R.string.feature_demo_account_title),
                 color = BoltTheme.colors.primary,
             )
-            TextBodySmall(text = stringResource(R.string.feature_demo_account_subtitle))
 
             if (avatarUri != null) {
                 AvatarPreview(uri = avatarUri, contentResolver = context.contentResolver)
@@ -133,8 +132,6 @@ fun DemoAccountScreen(
                 label = stringResource(R.string.feature_demo_account_birthday_label),
                 modifier = Modifier.fillMaxWidth(),
             )
-
-            TextBodySmall(text = stringResource(R.string.feature_demo_account_hint))
 
             if (state.working) {
                 TextBodyMedium(text = stringResource(R.string.feature_demo_account_creating))

@@ -49,9 +49,6 @@ class DemoEmailGenerator {
                 <p>${template.bodies.random()}</p>
                 <p>${template.bodies.random()}</p>
               </div>
-              <div style="padding:14px 24px;background:#f9fafb;font-size:12px;color:#9ca3af;">
-                This is a randomly generated demo email for the demo account.
-              </div>
             </div>
         """.trimIndent()
     }
